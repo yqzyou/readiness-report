@@ -4,6 +4,12 @@ import type { SiteFacts } from './types'
 
 const CRAWLERS = ['GPTBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended'] as const
 
+export function stripWwwPrefix(hostname: string): string {
+  const clean = hostname.replace(/^\[|\]$/g, '')
+  const stripped = clean.replace(/^www\./i, '')
+  return stripped !== clean && stripped.includes('.') ? stripped : clean
+}
+
 export function findBlockedAiCrawlers(robots: string): string[] {
   const blocked = new Set<string>()
   let agents: string[] = []
@@ -41,6 +47,15 @@ export function parseDnsFacts(
   }
 }
 
+async function resolveDomainEmailRecords(host: string) {
+  const [mx, txt, dmarc] = await Promise.all([
+    dns.resolveMx(host).catch(() => []),
+    dns.resolveTxt(host).catch(() => []),
+    dns.resolveTxt(`_dmarc.${host}`).catch(() => []),
+  ])
+  return parseDnsFacts(mx, txt, dmarc)
+}
+
 export async function collectSupplementalFacts(facts: SiteFacts, pageUrl: string): Promise<SiteFacts> {
   const fallback = { ...facts, lookupFailed: true }
   const controller = new AbortController()
@@ -50,11 +65,19 @@ export async function collectSupplementalFacts(facts: SiteFacts, pageUrl: string
     assertPublicUrl(url)
     const host = url.hostname.replace(/^\[|\]$/g, '')
     await assertResolvesToPublic(host)
-    const [mx, txt, dmarc] = await Promise.all([
-      dns.resolveMx(host).catch(() => []),
-      dns.resolveTxt(host).catch(() => []),
-      dns.resolveTxt(`_dmarc.${host}`).catch(() => []),
+    const apex = stripWwwPrefix(host)
+    const [primaryDns, apexDns] = await Promise.all([
+      resolveDomainEmailRecords(host),
+      apex !== host ? resolveDomainEmailRecords(apex) : Promise.resolve(null),
     ])
+    const dnsFacts = apexDns
+      ? {
+          hasMx: primaryDns.hasMx || apexDns.hasMx,
+          spfCount: primaryDns.hasSpf ? primaryDns.spfCount : apexDns.spfCount,
+          hasSpf: primaryDns.hasSpf || apexDns.hasSpf,
+          hasDmarc: primaryDns.hasDmarc || apexDns.hasDmarc,
+        }
+      : primaryDns
     let blockedAiCrawlers: string[] = []
     try {
       const robotsUrl = new URL('/robots.txt', url.origin)
@@ -62,7 +85,7 @@ export async function collectSupplementalFacts(facts: SiteFacts, pageUrl: string
       if (response.ok) blockedAiCrawlers = findBlockedAiCrawlers(await response.text())
     } catch { /* robots is optional and must never fail the audit */ }
     return {
-      ...parseDnsFacts(mx, txt, dmarc),
+      ...dnsFacts,
       blockedAiCrawlers,
       lookupFailed: false,
     }

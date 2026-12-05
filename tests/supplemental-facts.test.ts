@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { findBlockedAiCrawlers, parseDnsFacts } from '@/lib/supplemental-facts'
+import { findBlockedAiCrawlers, parseDnsFacts, stripWwwPrefix } from '@/lib/supplemental-facts'
+
+describe('stripWwwPrefix', () => {
+  it('strips www. subdomain while preserving bare and multi-label apex domains', () => {
+    expect(stripWwwPrefix('www.shopify.com')).toBe('shopify.com')
+    expect(stripWwwPrefix('WWW.Example.co.uk')).toBe('Example.co.uk')
+    expect(stripWwwPrefix('shopify.com')).toBe('shopify.com')
+    expect(stripWwwPrefix('www.com')).toBe('www.com')
+  })
+})
 
 describe('findBlockedAiCrawlers', () => {
   it('matches explicit disallow rules for named bots and wildcard groups', () => {
