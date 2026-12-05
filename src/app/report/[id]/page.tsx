@@ -17,7 +17,7 @@ export async function generateMetadata({
     return { title: 'Report not found — Readiness Report' }
   }
   return {
-    title: `${report.overallScore}/100 for ${report.url} — Readiness Report`,
+    title: report.locale === 'zh' ? `${report.overallScore}/100 · ${report.url} — 网站准备度报告` : `${report.overallScore}/100 for ${report.url} — Readiness Report`,
     description: report.verdict,
     openGraph: {
       title: `${report.url} scores ${report.overallScore}/100`,
@@ -76,7 +76,7 @@ export default async function ReportPage({
             </p>
           </div>
         </div>
-        <ReportActions markdown={report.markdown} id={report.id} />
+        <ReportActions markdown={report.markdown} id={report.id} locale={report.locale} />
       </header>
 
       {report.topRisks.length > 0 && (

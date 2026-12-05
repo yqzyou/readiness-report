@@ -11,11 +11,22 @@ const GOALS = [
   { value: 'leads', label: 'Leads / contact forms' },
 ] as const
 
-export default function AuditForm() {
+export default function AuditForm({
+  locale: controlledLocale,
+  onLocaleChange,
+}: {
+  locale?: 'en' | 'zh'
+  onLocaleChange?: (next: 'en' | 'zh') => void
+} = {}) {
   const router = useRouter()
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
-  const [locale, setLocale] = useState<'en' | 'zh'>('en')
+  const [internalLocale, setInternalLocale] = useState<'en' | 'zh'>('en')
+  const locale = controlledLocale ?? internalLocale
+  const setLocale = (next: 'en' | 'zh') => {
+    setInternalLocale(next)
+    onLocaleChange?.(next)
+  }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -43,13 +54,13 @@ export default function AuditForm() {
         error: string | null
       }
       if (!res.ok || !json.success || !json.data) {
-        setError(json.error ?? 'Something went wrong. Please try again.')
+        setError(json.error ?? (locale === 'zh' ? '检查失败，请稍后重试。' : 'Something went wrong. Please try again.'))
         setLoading(false)
         return
       }
       router.push(`/report/${json.data.id}`)
     } catch {
-      setError('Network error — could not reach the server.')
+      setError(locale === 'zh' ? '网络异常，无法连接服务器。' : 'Network error — could not reach the server.')
       setLoading(false)
     }
   }
@@ -62,15 +73,15 @@ export default function AuditForm() {
       </div>
       <label className="field field-wide">
         <span>{locale === 'zh' ? '网站地址' : 'Website URL'}</span>
-        <input name="url" type="text" placeholder="yourbusiness.com" required />
+        <input name="url" type="text" placeholder={locale === 'zh' ? '例如：yourfactory.com' : 'yourbusiness.com'} required />
       </label>
       <label className="field">
-        <span>{locale === 'zh' ? '你提供什么服务？' : 'What do you do?'}</span>
-        <input name="businessType" type="text" placeholder="e.g. plumbing, dental clinic" required />
+        <span>{locale === 'zh' ? '你提供什么服务或产品？' : 'What do you do?'}</span>
+        <input name="businessType" type="text" placeholder={locale === 'zh' ? '例如：外贸机械、口腔诊所' : 'e.g. plumbing, dental clinic'} required />
       </label>
       <label className="field">
-        <span>{locale === 'zh' ? '你的服务地区？' : 'Where do you serve?'}</span>
-        <input name="targetMarket" type="text" placeholder="e.g. Boston" required />
+        <span>{locale === 'zh' ? '你的目标市场 / 地区？' : 'Where do you serve?'}</span>
+        <input name="targetMarket" type="text" placeholder={locale === 'zh' ? '例如：欧美采购商、深圳' : 'e.g. Boston'} required />
       </label>
       <label className="field">
         <span>{locale === 'zh' ? '网站的主要目标' : 'Main goal of the site'}</span>

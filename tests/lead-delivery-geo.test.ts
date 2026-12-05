@@ -19,6 +19,9 @@ describe('lead delivery and GEO analyzer', () => {
     expect(section.label).toContain('可见性')
     expect(section.evidence.join('')).toMatch(/[\u4e00-\u9fff]/)
     expect(section.fixes.join('')).toMatch(/[\u4e00-\u9fff]/)
+    const cleanZh = analyzeLeadDeliveryGeo(makeFacts({ hasSpf: true, spfCount: 1, hasDmarc: true }), { ...BASE_INPUT, locale: 'zh' }, [])
+    expect(cleanZh.evidence).toContain('未发现冲突的 SPF 记录。')
+    expect(cleanZh.evidence.join('')).not.toContain('可能发生冲突')
   })
   it('keeps the overall score capped at 100 and localizes verdict and plan for zh', () => {
     const report = buildReport({ ...BASE_INPUT, locale: 'zh' }, makeFacts(), 'https://example.com/')

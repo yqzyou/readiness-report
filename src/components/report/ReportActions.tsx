@@ -5,10 +5,13 @@ import { useState } from 'react'
 export default function ReportActions({
   markdown,
   id,
+  locale = 'en',
 }: {
   markdown: string
   id: string
+  locale?: 'en' | 'zh'
 }) {
+  const zh = locale === 'zh'
   const [copied, setCopied] = useState(false)
   const [linkCopied, setLinkCopied] = useState(false)
 
@@ -54,13 +57,13 @@ export default function ReportActions({
   return (
     <div className="report-actions">
       <button type="button" onClick={copyMarkdown}>
-        {copied ? 'Copied!' : 'Copy Markdown'}
+        {copied ? (zh ? '已复制！' : 'Copied!') : (zh ? '复制 Markdown' : 'Copy Markdown')}
       </button>
       <button type="button" onClick={download} className="secondary">
-        Download report
+        {zh ? '下载报告' : 'Download report'}
       </button>
       <button type="button" onClick={share} className="secondary">
-        {linkCopied ? 'Link copied!' : 'Share'}
+        {linkCopied ? (zh ? '链接已复制！' : 'Link copied!') : (zh ? '分享' : 'Share')}
       </button>
     </div>
   )
