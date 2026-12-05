@@ -4,6 +4,7 @@ import { analyzeAiTemplateRisk } from './ai-template-risk'
 import { analyzeConversionPath } from './conversion-path'
 import { analyzeCrawlability } from './crawlability'
 import { analyzeLocalFit } from './local-fit'
+import { analyzeLeadDeliveryGeo } from './lead-delivery-geo'
 import { analyzeOfferClarity } from './offer-clarity'
 import { analyzeTrustSignals } from './trust-signals'
 
@@ -14,6 +15,7 @@ export const ANALYZERS: Analyzer[] = [
   analyzeTrustSignals,
   analyzeLocalFit,
   analyzeAiTemplateRisk,
+  analyzeLeadDeliveryGeo,
   analyzeAdReadiness,
 ]
 

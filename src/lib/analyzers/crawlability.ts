@@ -1,7 +1,7 @@
 import type { Analyzer } from '../types'
 import { makeSection } from './helpers'
 
-export const analyzeCrawlability: Analyzer = (facts, _input) => {
+export const analyzeCrawlability: Analyzer = (facts, input) => {
   let score = 0
   const evidence: string[] = []
   const fixes: string[] = []
@@ -54,15 +54,18 @@ export const analyzeCrawlability: Analyzer = (facts, _input) => {
     fixes.push('Remove the noindex directive so Google can list your page.')
   }
 
-  if (facts.bodyWordCount >= 400) {
+  const copySize = input.locale === 'zh' ? [...facts.bodyText].length : facts.bodyWordCount
+  const strongCopyThreshold = input.locale === 'zh' ? 500 : 400
+  const thinCopyThreshold = input.locale === 'zh' ? 180 : 150
+  if (copySize >= strongCopyThreshold) {
     score += 2
-    evidence.push(`Page copy: about ${facts.bodyWordCount} words.`)
-  } else if (facts.bodyWordCount >= 150) {
+    evidence.push(input.locale === 'zh' ? `页面文案约 ${copySize} 个字符。` : `Page copy: about ${facts.bodyWordCount} words.`)
+  } else if (copySize >= thinCopyThreshold) {
     score += 1
-    evidence.push(`Page copy is thin: about ${facts.bodyWordCount} words.`)
+    evidence.push(input.locale === 'zh' ? `页面文案偏少：约 ${copySize} 个字符。` : `Page copy is thin: about ${facts.bodyWordCount} words.`)
     fixes.push('Grow the page to 400+ words of real copy: services, areas, FAQs.')
   } else {
-    evidence.push(`Page copy is very thin: about ${facts.bodyWordCount} words.`)
+    evidence.push(input.locale === 'zh' ? `页面文案很少：约 ${copySize} 个字符。` : `Page copy is very thin: about ${facts.bodyWordCount} words.`)
     fixes.push('Add real page copy (400+ words): services, service areas, FAQs.')
   }
 

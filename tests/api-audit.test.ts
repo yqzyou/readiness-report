@@ -3,6 +3,7 @@ import { POST } from '@/app/api/audit/route'
 import { fetchPage, FetchPageError } from '@/lib/fetch-page'
 import { saveReport } from '@/lib/storage'
 import { checkRateLimit } from '@/lib/rate-limit'
+vi.mock('@/lib/supplemental-facts', () => ({ collectSupplementalFacts: vi.fn(async (facts) => facts) }))
 
 vi.mock('@/lib/fetch-page', () => ({
   fetchPage: vi.fn(),
@@ -75,6 +76,17 @@ describe('POST /api/audit', () => {
   it('rejects malformed JSON with 400', async () => {
     const res = await POST(request('{not json'))
     expect(res.status).toBe(400)
+  })
+
+  it('rejects unsupported locales with 400', async () => {
+    const res = await POST(request({ ...VALID_BODY, locale: 'fr' }))
+    expect(res.status).toBe(400)
+  })
+
+  it('defaults locale to English when omitted', async () => {
+    mockedFetchPage.mockResolvedValue({ url: 'https://example.com/', html: '<html><body></body></html>', statusCode: 200 })
+    await POST(request(VALID_BODY))
+    expect(mockedSaveReport).toHaveBeenCalledWith(expect.objectContaining({ locale: 'en' }))
   })
 
   it('maps fetch errors to 4xx/422 with friendly messages', async () => {

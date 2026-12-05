@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { buildReport } from '@/lib/build-report'
 import { fetchPage, FetchPageError, type FetchPageErrorKind } from '@/lib/fetch-page'
 import { parseFacts } from '@/lib/parse-facts'
+import { collectSupplementalFacts } from '@/lib/supplemental-facts'
 import { saveReport } from '@/lib/storage'
 import { checkRateLimit } from '@/lib/rate-limit'
 
@@ -14,6 +15,7 @@ const bodySchema = z.object({
   businessType: z.string().min(2, 'Tell us what your business does'),
   targetMarket: z.string().min(2, 'Tell us where you serve customers'),
   goal: z.enum(['calls', 'bookings', 'quotes', 'sales', 'leads']),
+  locale: z.enum(['en', 'zh']).optional().default('en'),
 })
 
 const ERROR_STATUS: Record<FetchPageErrorKind, number> = {
@@ -63,7 +65,7 @@ export async function POST(request: Request) {
 
   try {
     const page = await fetchPage(parsed.data.url)
-    const facts = parseFacts(page.html)
+    const facts = await collectSupplementalFacts(parseFacts(page.html), page.url)
     const report = buildReport(
       { ...parsed.data, url: page.url },
       facts,

@@ -24,7 +24,7 @@ describe('analyzeAdReadiness (derived)', () => {
       section('trust-signals', 15, 15),
     ]
     const result = analyzeAdReadiness(makeFacts(), BASE_INPUT, prior)
-    expect(result.score).toBe(15)
+    expect(result.score).toBe(5)
     expect(result.status).toBe('good')
   })
 
@@ -46,6 +46,6 @@ describe('analyzeAdReadiness (derived)', () => {
       section('trust-signals', 3, 15),
     ]
     const result = analyzeAdReadiness(makeFacts(), BASE_INPUT, prior)
-    expect(result.score).toBe(3 + 3 + 0)
+    expect(result.score).toBe(2)
   })
 })

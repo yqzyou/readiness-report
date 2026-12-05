@@ -5,6 +5,7 @@ export type AuditInput = {
   businessType: string
   targetMarket: string
   goal: Goal
+  locale?: 'en' | 'zh'
 }
 
 export type SectionStatus = 'good' | 'warning' | 'critical'
@@ -30,6 +31,7 @@ export type AuditReport = {
   topRisks: string[]
   sevenDayPlan: string[]
   markdown: string
+  locale?: 'en' | 'zh'
 }
 
 export type ReportData = Omit<AuditReport, 'markdown'>
@@ -59,6 +61,17 @@ export type SiteFacts = {
   numberHits: number
   sentenceCount: number
   sentenceStartVariety: number
+  hasMx: boolean
+  spfCount: number
+  hasSpf: boolean
+  hasDmarc: boolean
+  lookupFailed: boolean
+  blockedAiCrawlers: string[]
+  hasJsonLd: boolean
+  jsonLdTypes: string[]
+  formCount: number
+  formProviders: string[]
+  hasDirectFallback: boolean
 }
 
 export type Analyzer = (

@@ -15,6 +15,7 @@ export default function AuditForm() {
   const router = useRouter()
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  const [locale, setLocale] = useState<'en' | 'zh'>('en')
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -27,6 +28,7 @@ export default function AuditForm() {
       businessType: String(form.get('businessType') ?? '').trim(),
       targetMarket: String(form.get('targetMarket') ?? '').trim(),
       goal: String(form.get('goal') ?? ''),
+      locale,
     }
 
     try {
@@ -53,31 +55,35 @@ export default function AuditForm() {
   }
 
   return (
-    <form className="audit-form" onSubmit={onSubmit} aria-label="Run a readiness check">
+    <form className="audit-form" onSubmit={onSubmit} aria-label={locale === 'zh' ? '运行网站检查' : 'Run a readiness check'}>
+      <div className="locale-toggle" role="group" aria-label="Language">
+        <button type="button" aria-pressed={locale === 'en'} onClick={() => setLocale('en')}>EN</button>
+        <button type="button" aria-pressed={locale === 'zh'} onClick={() => setLocale('zh')}>中文</button>
+      </div>
       <label className="field field-wide">
-        <span>Website URL</span>
+        <span>{locale === 'zh' ? '网站地址' : 'Website URL'}</span>
         <input name="url" type="text" placeholder="yourbusiness.com" required />
       </label>
       <label className="field">
-        <span>What do you do?</span>
+        <span>{locale === 'zh' ? '你提供什么服务？' : 'What do you do?'}</span>
         <input name="businessType" type="text" placeholder="e.g. plumbing, dental clinic" required />
       </label>
       <label className="field">
-        <span>Where do you serve?</span>
+        <span>{locale === 'zh' ? '你的服务地区？' : 'Where do you serve?'}</span>
         <input name="targetMarket" type="text" placeholder="e.g. Boston" required />
       </label>
       <label className="field">
-        <span>Main goal of the site</span>
+        <span>{locale === 'zh' ? '网站的主要目标' : 'Main goal of the site'}</span>
         <select name="goal" defaultValue="calls">
           {GOALS.map((goal) => (
             <option key={goal.value} value={goal.value}>
-              {goal.label}
+              {locale === 'zh' ? ({ calls: '电话咨询', bookings: '预约', quotes: '报价请求', sales: '在线销售', leads: '获取线索' }[goal.value]) : goal.label}
             </option>
           ))}
         </select>
       </label>
       <button className="submit" type="submit" disabled={loading}>
-        {loading ? 'Checking your site…' : 'Run the free check'}
+        {loading ? (locale === 'zh' ? '正在检查网站…' : 'Checking your site…') : (locale === 'zh' ? '免费检查' : 'Run the free check')}
       </button>
       {error && (
         <p className="form-error" role="alert">

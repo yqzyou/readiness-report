@@ -3,7 +3,7 @@ import { makeSection } from './helpers'
 
 const MIN_SENTENCES_FOR_VARIETY = 5
 
-export const analyzeAiTemplateRisk: Analyzer = (facts) => {
+export const analyzeAiTemplateRisk: Analyzer = (facts, input) => {
   let score = 0
   const evidence: string[] = []
   const fixes: string[] = []
@@ -39,7 +39,8 @@ export const analyzeAiTemplateRisk: Analyzer = (facts) => {
     fixes.push('Add specifics: years in business, jobs completed, response time, warranty length.')
   }
 
-  if (facts.sentenceCount < MIN_SENTENCES_FOR_VARIETY) {
+  const minSentences = input.locale === 'zh' ? 3 : MIN_SENTENCES_FOR_VARIETY
+  if (facts.sentenceCount < minSentences) {
     evidence.push(
       `Too few sentences (${facts.sentenceCount}) to judge writing variety — skipped.`,
     )

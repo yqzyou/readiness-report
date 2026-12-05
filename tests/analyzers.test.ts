@@ -3,7 +3,7 @@ import { runAnalyzers } from '@/lib/analyzers'
 import { BASE_INPUT, makeFacts, sparseFacts } from '@/lib/testing/make-facts'
 
 describe('runAnalyzers', () => {
-  it('runs all seven dimensions in order', () => {
+  it('runs all eight dimensions in order', () => {
     const sections = runAnalyzers(makeFacts(), BASE_INPUT)
     expect(sections.map((s) => s.key)).toEqual([
       'crawlability',
@@ -12,6 +12,7 @@ describe('runAnalyzers', () => {
       'trust-signals',
       'local-fit',
       'ai-template-risk',
+      'lead-delivery-geo',
       'ad-readiness',
     ])
   })

@@ -60,12 +60,15 @@ export const analyzeOfferClarity: Analyzer = (facts, input) => {
   }
 
   const foldWords = facts.aboveFoldText ? facts.aboveFoldText.split(/\s+/).filter(Boolean).length : 0
-  if (foldWords >= 15) {
+  const foldSize = input.locale === 'zh' ? [...facts.aboveFoldText].length : foldWords
+  const enoughCopy = input.locale === 'zh' ? foldSize >= 30 : foldWords >= 15
+  const sparseCopy = input.locale === 'zh' ? foldSize >= 12 : foldWords >= 8
+  if (enoughCopy) {
     score += 3
-    evidence.push(`First screen has enough copy to explain the offer (${foldWords} words).`)
-  } else if (foldWords >= 8) {
+    evidence.push(input.locale === 'zh' ? `首屏文案长度适中（约 ${foldSize} 个字符）。` : `First screen has enough copy to explain the offer (${foldWords} words).`)
+  } else if (sparseCopy) {
     score += 1
-    evidence.push(`First screen copy is sparse (${foldWords} words).`)
+    evidence.push(input.locale === 'zh' ? `首屏文案偏少（约 ${foldSize} 个字符）。` : `First screen copy is sparse (${foldWords} words).`)
     fixes.push('Add a sentence or two on the first screen explaining what you offer and for whom.')
   } else {
     const wordForm = foldWords === 1 ? 'word' : 'words'

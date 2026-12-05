@@ -5,6 +5,7 @@ export const BASE_INPUT: AuditInput = {
   businessType: 'plumbing',
   targetMarket: 'Boston',
   goal: 'calls',
+  locale: 'en',
 }
 
 export const BASE_BODY_TEXT =
@@ -40,6 +41,17 @@ export function makeFacts(overrides: Partial<SiteFacts> = {}): SiteFacts {
     numberHits: 3,
     sentenceCount: 12,
     sentenceStartVariety: 1,
+    hasMx: true,
+    spfCount: 1,
+    hasSpf: true,
+    hasDmarc: true,
+    lookupFailed: false,
+    blockedAiCrawlers: [],
+    hasJsonLd: true,
+    jsonLdTypes: ['LocalBusiness'],
+    formCount: 1,
+    formProviders: ['native'],
+    hasDirectFallback: true,
     ...overrides,
   }
 }
@@ -70,5 +82,16 @@ export function sparseFacts(): SiteFacts {
     numberHits: 0,
     sentenceCount: 0,
     sentenceStartVariety: 0.5,
+    hasMx: false,
+    spfCount: 0,
+    hasSpf: false,
+    hasDmarc: false,
+    lookupFailed: true,
+    blockedAiCrawlers: [],
+    hasJsonLd: false,
+    jsonLdTypes: [],
+    formCount: 0,
+    formProviders: [],
+    hasDirectFallback: false,
   })
 }

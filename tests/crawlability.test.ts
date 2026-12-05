@@ -36,4 +36,11 @@ describe('analyzeCrawlability', () => {
     expect(section.score).toBe(15 - 2 - 2)
     expect(section.evidence.join(' ')).toMatch(/noindex/i)
   })
+
+  it('uses character thresholds for Chinese page copy', () => {
+    const facts = makeFacts({ bodyText: '这是一个中文页面。'.repeat(60), bodyWordCount: 1 })
+    const section = analyzeCrawlability(facts, { ...BASE_INPUT, locale: 'zh' }, [])
+    expect(section.evidence.join('')).toContain('个字符')
+    expect(section.score).toBeGreaterThan(analyzeCrawlability(facts, BASE_INPUT, []).score)
+  })
 })

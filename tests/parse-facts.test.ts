@@ -58,6 +58,21 @@ describe('parseFacts on a rich page', () => {
     expect(facts.ctaTexts).toContain('Get a free quote')
   })
 
+  it('detects JSON-LD, form providers, and direct contact fallbacks', () => {
+    const facts = parseFacts('<script type="application/ld+json">{"@type":["LocalBusiness","Plumber"]}</script><form class="wpcf7-form"></form><a href="https://wa.me/1555">WhatsApp</a>')
+    expect(facts.hasJsonLd).toBe(true)
+    expect(facts.jsonLdTypes).toEqual(['LocalBusiness', 'Plumber'])
+    expect(facts.formCount).toBe(1)
+    expect(facts.formProviders).toContain('wpcf7')
+    expect(facts.hasDirectFallback).toBe(true)
+  })
+
+  it('counts Chinese sentences and numerals without English punctuation or units', () => {
+    const facts = parseFacts('<body><p>我们服务超过三百位客户。团队拥有十年经验！欢迎立即联系。</p></body>')
+    expect(facts.sentenceCount).toBe(3)
+    expect(facts.numberHits).toBeGreaterThan(0)
+  })
+
   it('extracts image and local facts', () => {
     expect(facts.imageCount).toBe(2)
     expect(facts.imagesMissingAlt).toBe(1)

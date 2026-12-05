@@ -39,10 +39,11 @@ export const analyzeAdReadiness: Analyzer = (_facts, _input, prior) => {
     evidence.push('Running ads now means wasting the budget — the landing experience cannot convert.')
   }
 
+  score = Math.round(score / 3)
   return makeSection({
     key: 'ad-readiness',
     label: 'Ad Readiness',
-    maxScore: 15,
+    maxScore: 5,
     score,
     evidence,
     whyItMatters:
