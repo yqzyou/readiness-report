@@ -1,25 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import type { AuditSection } from '@/lib/types'
 import { formatPrice, pricing } from '@/config/pricing'
 import { reportCopy } from '@/lib/report-copy'
+import type { MoneyKey } from '@/lib/money-line'
 
-export type MoneyKey = 'dmarc' | 'nopath' | 'trust' | 'offer' | 'local'
-export function chooseMoneyKey(sections: AuditSection[]): MoneyKey | null {
-  const get = (key: string) => sections.find((section) => section.key === key)
-  const lead = get('lead-delivery-geo')
-  if (lead?.evidence.some((line) => /no dmarc record found|DMARC 记录未检测到/.test(line))) return 'dmarc'
-  const conversion = get('conversion-path')
-  if (conversion && conversion.score < conversion.maxScore && conversion.evidence.some((line) => /no form, phone number, or email|no clickable phone number or email|没有表单、电话或邮箱|没有可点击的电话或邮箱/.test(line))) return 'nopath'
-  const trust = get('trust-signals')
-  if (trust && trust.score <= 9) return 'trust'
-  const offer = get('offer-clarity')
-  if (offer && offer.score <= 11) return 'offer'
-  const local = get('local-fit')
-  if (local && local.score <= 5) return 'local'
-  return null
-}
+export type { MoneyKey } from '@/lib/money-line'
 
 export default function MoneyLine({ moneyKey, locale }: { moneyKey: MoneyKey | null; locale: 'en' | 'zh' }) {
   const [input, setInput] = useState('')
