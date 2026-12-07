@@ -3,6 +3,7 @@ export const reportCopy = {
     checkedBy: 'Checked by Youle',
     passed: "What's already working",
     passedIntro: 'Keep these. Don’t rebuild the site — it doesn’t need rebuilding.',
+    passedLabels: { 'conversion-path': 'Conversion Path', 'lead-delivery-geo': 'Lead Delivery', 'ad-readiness': 'Ad Readiness' },
     money: {
       dmarc: { title: 'The most expensive thing on this page', body: 'Your domain has no DMARC record. Receiving mail providers use it to assess whether quote emails are legitimate. You may only notice the result as fewer inquiries.', action: 'Fix this one thing' },
       nopath: { title: 'Buyers can’t reach you', body: 'This page is missing a clear inquiry path and a fallback contact method. A buyer who is ready to ask a question may have nowhere to go.', action: 'Fix this one thing' },
@@ -11,7 +12,7 @@ export const reportCopy = {
       local: { title: 'You never say who it’s for', body: 'The page does not clearly identify its target buyers or service area. Name the audience so the right visitors know they are in the right place.', action: 'Fix this one thing' },
     },
     calculatorPrompt: 'If one inquiry a week became an order, what would one order be worth?',
-    calculatorSuffix: 'a year, silently.',
+    calculatorSuffix: 'a year — and you never see it.',
     scorecard: 'The full scorecard',
     scorecardIntro: 'Each card is one fixable thing. Cost and effort estimates are starting points.',
     costLabels: { lead: 'Fix: about 2 hours', offer: 'Copy only · no redesign', trust: '3 photos + address', crawl: 'Titles + H1 only', default: 'See what is included' },
@@ -40,6 +41,7 @@ export const reportCopy = {
     checkedBy: '由 Youle 检测',
     passed: '已经有用的部分',
     passedIntro: '这些别动。站不用重做，它不需要重做。',
+    passedLabels: { 'conversion-path': '转化路径', 'lead-delivery-geo': '线索投递', 'ad-readiness': '广告准备度' },
     money: {
       dmarc: { title: '这份报告里最贵的一条', body: '你的域名没有 DMARC 记录。收件服务会用它判断报价邮件是否可信，你可能只会察觉到询盘变少。', action: '先修这一处' },
       nopath: { title: '买家联系不到你', body: '页面缺少清晰的询盘入口和备用联系方式。准备好咨询的买家可能不知道下一步该去哪里。', action: '先修这一处' },
@@ -48,7 +50,7 @@ export const reportCopy = {
       local: { title: '页面没说清楚卖给谁', body: '页面没有明确目标买家或服务地区。说清楚受众，让合适的访客知道自己找对了。', action: '先修这一处' },
     },
     calculatorPrompt: '如果每周多接到一个询盘，一个订单值多少钱？',
-    calculatorSuffix: '一年，无声无息地漏掉。',
+    calculatorSuffix: '元/年，而且你不会察觉。',
     scorecard: '完整评分',
     scorecardIntro: '每张卡都是一处可以修复的问题。时间和成本是起步参考。',
     costLabels: { lead: '修复约 2 小时', offer: '只改文案，不重做版式', trust: '3 张实拍 + 地址', crawl: '改标题和主标题即可', default: '查看服务内容' },

@@ -230,7 +230,7 @@ main {
 .passed-section { border-left: 3px solid var(--good); }
 .passed-section > p, .section-heading p, .section-intro { margin: 0 0 1rem; color: var(--muted); }
 .passed-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
-.passed-list li { display: flex; align-items: center; gap: .45rem; min-width: 0; padding: .75rem; border: 1px solid var(--line); border-radius: 8px; }
+.passed-list li { display: flex; align-items: center; gap: .45rem; min-width: 0; padding: .75rem; border: 1px solid var(--line); border-radius: 8px; white-space: nowrap; }
 .passed-list li > span:first-child { color: var(--good); font-weight: 800; }
 .passed-list li strong { flex: 1; font-size: .9rem; }
 .passed-list li > span:last-child { color: var(--muted); white-space: nowrap; font-size: .82rem; }
@@ -267,7 +267,7 @@ main {
 .end-section p { color: var(--muted); margin: .2rem 0; }
 .end-actions { display: grid; justify-items: end; gap: .7rem; }
 .end-actions .report-actions { margin: 0; flex-wrap: wrap; justify-content: end; }
-.sticky-cta { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem max(1.25rem, calc((100vw - 850px) / 2)); background: rgba(255,255,255,.97); border-top: 1px solid var(--line); box-shadow: 0 -4px 18px rgba(20,35,50,.08); transform: translateY(110%); transition: transform .2s ease; }
+.sticky-cta { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem max(1.25rem, calc((100vw - 850px) / 2)); background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -4px 18px rgba(20,35,50,.08); transform: translateY(110%); transition: transform .2s ease; }
 .sticky-cta.visible { transform: none; }
 
 .score-block {
@@ -512,6 +512,7 @@ main {
 }
 
 @media (max-width: 640px) {
+  .passed-list li { white-space: normal; }
   .report { padding: 2rem 1rem 7.5rem; }
   .report-card { padding: 1.2rem; }
   .report-hero .score-block { grid-template-columns: 1fr; }

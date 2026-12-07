@@ -13,7 +13,7 @@ export default function MoneyLine({ moneyKey, locale }: { moneyKey: MoneyKey | n
   const zh = locale === 'zh'
   const copy = reportCopy[locale].money[moneyKey]
   const value = Number(input)
-  const annual = input.trim() && Number.isFinite(value) && value > 0 ? new Intl.NumberFormat(zh ? 'zh-CN' : 'en-US').format(value * 52) : '—'
+  const annual = input.trim() && Number.isFinite(value) && value > 0 ? new Intl.NumberFormat(zh ? 'zh-CN' : 'en-US').format(value * 52) : '0'
   const price = formatPrice(locale, pricing[locale].leak)
   return <section className="money-line report-card" aria-labelledby="money-line-title">
     <h2 id="money-line-title">{copy.title}</h2><p>{copy.body}</p>
