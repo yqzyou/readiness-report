@@ -3,7 +3,6 @@ export const reportCopy = {
     checkedBy: 'Checked by Youle',
     passed: "What's already working",
     passedIntro: 'Keep these. Don’t rebuild the site — it doesn’t need rebuilding.',
-    passedLabels: ['Conversion path', 'Ad readiness', 'Structured data'],
     money: {
       dmarc: { title: 'The most expensive thing on this page', body: 'Your domain has no DMARC record. Receiving mail providers use it to assess whether quote emails are legitimate. You may only notice the result as fewer inquiries.', action: 'Fix this one thing' },
       nopath: { title: 'Buyers can’t reach you', body: 'This page is missing a clear inquiry path and a fallback contact method. A buyer who is ready to ask a question may have nowhere to go.', action: 'Fix this one thing' },
@@ -41,7 +40,6 @@ export const reportCopy = {
     checkedBy: '由 Youle 检测',
     passed: '已经有用的部分',
     passedIntro: '这些别动。站不用重做，它不需要重做。',
-    passedLabels: ['转化路径', '广告就绪度', '结构化数据'],
     money: {
       dmarc: { title: '这份报告里最贵的一条', body: '你的域名没有 DMARC 记录。收件服务会用它判断报价邮件是否可信，你可能只会察觉到询盘变少。', action: '先修这一处' },
       nopath: { title: '买家联系不到你', body: '页面缺少清晰的询盘入口和备用联系方式。准备好咨询的买家可能不知道下一步该去哪里。', action: '先修这一处' },

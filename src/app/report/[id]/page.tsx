@@ -13,6 +13,8 @@ import { getReport } from '@/lib/storage'
 
 export const dynamic = 'force-dynamic'
 
+const zhLabels: Record<string, string> = { crawlability: '抓取与 SEO 基础', 'offer-clarity': '服务说明清晰度', 'conversion-path': '转化路径', 'trust-signals': '信任信号', 'local-fit': '本地匹配度', 'ai-template-risk': 'AI 模板内容风险', 'lead-delivery-geo': '线索投递与 AI 可见性', 'ad-readiness': '广告投放准备度' }
+
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
   const report = await getReport(id)
@@ -30,7 +32,8 @@ export default async function ReportPage({ params, searchParams }: { params: Pro
   const zh = locale === 'zh'
   const copy = reportCopy[locale]
   const moneyKey = chooseMoneyKey(report.sections)
-  const passed = report.sections.filter((section) => section.status === 'good').slice(0, 3)
+  const passedKeys = new Set(['conversion-path', 'ad-readiness', 'lead-delivery-geo'])
+  const passed = report.sections.filter((section) => section.status === 'good' && passedKeys.has(section.key))
   const checkedAt = new Date(report.createdAt).toLocaleDateString(zh ? 'zh-CN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })
   const costKey: Record<string, keyof typeof copy.costLabels> = { 'lead-delivery-geo': 'lead', 'offer-clarity': 'offer', 'trust-signals': 'trust', crawlability: 'crawl' }
 
@@ -38,11 +41,10 @@ export default async function ReportPage({ params, searchParams }: { params: Pro
     <ReportHeader report={report} />
     <MoneyLine moneyKey={moneyKey} locale={locale} />
 
-    {passed.length > 0 && <section className="passed-section report-card" aria-labelledby="passed-title"><h2 id="passed-title">{copy.passed}</h2><p>{copy.passedIntro}</p><ul className="passed-list">{passed.map((section, index) => <li key={section.key}><span aria-hidden="true">✓</span><strong>{copy.passedLabels[index] ?? section.label}</strong><span>{section.score}/{section.maxScore}</span></li>)}</ul></section>}
+    {passed.length > 0 && <section className="passed-section report-card" aria-labelledby="passed-title"><h2 id="passed-title">{copy.passed}</h2><p>{copy.passedIntro}</p><ul className="passed-list">{passed.map((section) => <li key={section.key}><span aria-hidden="true">✓</span><strong>{zh ? (zhLabels[section.key] ?? section.label) : section.label}</strong><span>{section.score}/{section.maxScore}</span></li>)}</ul></section>}
 
     <section className="sections" aria-labelledby="scorecard"><div className="section-heading"><h2 id="scorecard">{copy.scorecard}</h2><p>{copy.scorecardIntro}</p></div>
       {report.sections.map((section) => {
-        const zhLabels: Record<string, string> = { crawlability: '抓取与 SEO 基础', 'offer-clarity': '服务说明清晰度', 'conversion-path': '转化路径', 'trust-signals': '信任信号', 'local-fit': '本地匹配度', 'ai-template-risk': 'AI 模板内容风险', 'lead-delivery-geo': '线索投递与 AI 可见性', 'ad-readiness': '广告投放准备度' }
         const cost = costKey[section.key]
         return <article key={section.key} className={`section-card ${section.status}`}>
           <header><h3>{zh ? zhLabels[section.key] ?? section.label : section.label}</h3><span className="section-score">{section.score} / {section.maxScore}</span></header>
