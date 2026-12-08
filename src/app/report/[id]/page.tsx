@@ -39,7 +39,7 @@ export default async function ReportPage({ params, searchParams }: { params: Pro
 
   return <main className="report">
     <ReportHeader report={report} />
-    <MoneyLine moneyKey={moneyKey} locale={locale} />
+    <MoneyLine moneyKey={moneyKey} locale={locale} referrer={query.ref} />
 
     {passed.length > 0 && <section className="passed-section report-card" aria-labelledby="passed-title"><h2 id="passed-title">{copy.passed}</h2><p>{copy.passedIntro}</p><ul className="passed-list">{passed.map((section) => <li key={section.key}><span aria-hidden="true">✓</span><strong>{copy.passedLabels[section.key as keyof typeof copy.passedLabels] ?? section.label}</strong><span>{section.score}/{section.maxScore}</span></li>)}</ul></section>}
 

@@ -19,7 +19,7 @@ export default function ReportActions({
   const [linkCopied, setLinkCopied] = useState(false)
 
   async function copyMarkdown() {
-    track('report_copy_diagnosis', { ref: referrer ?? '' })
+    track('copy_diagnosis', { ref: referrer ?? '' })
     try {
       await navigator.clipboard.writeText(markdown)
       setCopied(true)
@@ -30,7 +30,7 @@ export default function ReportActions({
   }
 
   async function share() {
-    track('report_share', { ref: referrer ?? '' })
+    track('share', { ref: referrer ?? '' })
     const url = window.location.href
     if (typeof navigator.share === 'function') {
       try {

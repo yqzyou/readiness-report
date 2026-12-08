@@ -7,9 +7,16 @@ function section(key: string, score: number, maxScore: number, evidence: string[
 }
 
 describe('chooseMoneyKey', () => {
-  it('selects dmarc for English evidence beginning with uppercase No', () => {
+  it('selects the largest eligible deduction even when DMARC also matches', () => {
     expect(chooseMoneyKey([
       section('lead-delivery-geo', 8, 10, ['No DMARC record found.']),
+      section('trust-signals', 9, 15),
+    ])).toBe('trust')
+  })
+
+  it('selects DMARC when its eligible deduction is the largest', () => {
+    expect(chooseMoneyKey([
+      section('lead-delivery-geo', 3, 10, ['No DMARC record found.']),
       section('trust-signals', 9, 15),
     ])).toBe('dmarc')
   })
